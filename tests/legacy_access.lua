@@ -9,7 +9,7 @@ local core = {
 }
 exports=setmetatable({kora_core=core},{__call=function(_, name, fn) provided[name]=fn end})
 function AddEventHandler(name, fn) handlers[name]=fn end
-Kora={compat=dofile('../kora_lib/compat/provider.lua')(),callback={register=function() end}}
+Kora={compat=(function() local saved = Kora; dofile('../kora_lib/build/initiate.lua'); dofile('../kora_lib/modules/bridge/compat/shared/provide_export.lua'); local compat = Kora.compat; Kora = saved; return compat end)(),callback={register=function() end}}
 Config={}
 dofile('server/permissions.lua');dofile('server/compat.lua')
 local legacy;handlers['__cfx_export_qb-houses_hasKey'](function(fn) legacy=fn end)

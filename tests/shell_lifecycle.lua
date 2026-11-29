@@ -8,7 +8,7 @@ function GetInvokingResource() return 'kora_housing' end
 dofile('../kora_lib/build/initiate.lua')
 dofile('../kora_lib/modules/util/shared.lua')
 dofile('../kora_lib/local/resources/client.lua')
-Kora.compat=dofile('../kora_lib/compat/provider.lua')()
+Kora.compat=(function() local saved = Kora; dofile('../kora_lib/build/initiate.lua'); dofile('../kora_lib/modules/bridge/compat/shared/provide_export.lua'); local compat = Kora.compat; Kora = saved; return compat end)()
 local provided,entities,threads,moves={}, {}, {}, {}
 local fades,fixtureEntries,pausing,nextEntity=0,0,true,10
 exports=setmetatable({kora_interior=setmetatable({}, {__index=function(_,name) return function(_,...) return provided[name](...) end end})},

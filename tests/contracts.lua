@@ -14,7 +14,7 @@ Kora = { callback = { register = function(name, fn, options)
     assert(options.rateLimit.max and options.rateLimit.window, 'Callback needs rate limit')
     callbacks[name] = fn
 end }, sql = {}, timers = {} }
-Kora.compat = dofile('../kora_lib/compat/provider.lua')()
+Kora.compat = (function() local saved = Kora; dofile('../kora_lib/build/initiate.lua'); dofile('../kora_lib/modules/bridge/compat/shared/provide_export.lua'); local compat = Kora.compat; Kora = saved; return compat end)()
 dofile('config.lua'); dofile('shared/schema.lua'); dofile('shared/permissions.lua')
 local function read(path) local f = assert(io.open(path)); local s = f:read('*a'); f:close(); return s end
 local manifest = read('fxmanifest.lua')
