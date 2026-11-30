@@ -1,5 +1,5 @@
-local H = dofile('../kora_core/test/harness.lua')
-local tools = dofile('../kora_core/test/mocks.lua')
+local H = dofile('tests/kora_core_test.lua')('harness.lua')
+local tools = dofile('tests/kora_core_test.lua')('mocks.lua')
 local function copy(value) return tools.simpleDecode(tools.stableEncode(value)) end
 
 local function setup()

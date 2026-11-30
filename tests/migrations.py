@@ -107,7 +107,7 @@ def main():
 
             capture = subprocess.run(["lua", "-"], cwd=housing, text=True, capture_output=True, check=True, input="""
                 function AddEventHandler() end
-                local tools = dofile('../kora_core/test/mocks.lua')
+                local tools = dofile('tests/kora_core_test.lua')('mocks.lua')
                 json = { encode = tools.stableEncode, decode = tools.simpleDecode }
                 Kora = { sql = { NULL = '\\0qbsql:null\\0' } }
                 Kora.sql.transactionChecked = function(statements) print(json.encode(statements)); return {success=true} end

@@ -1,5 +1,5 @@
 -- Real physical-space/furniture/security service; controlled identities, SQL and natives.
-local jsonTools = dofile('../kora_core/test/mocks.lua')
+local jsonTools = dofile('tests/kora_core_test.lua')('mocks.lua')
 json = { encode = jsonTools.stableEncode, decode = jsonTools.simpleDecode }
 dofile('config.lua')
 dofile('shared/schema.lua')

@@ -1,5 +1,5 @@
 -- Real lease service with checked, rollback-capable SQL and controlled deadlines.
-local helpers = dofile('../kora_core/test/mocks.lua')
+local helpers = dofile('tests/kora_core_test.lua')('mocks.lua')
 json = { encode = helpers.stableEncode, decode = helpers.simpleDecode }
 dofile('config.lua'); dofile('shared/schema.lua')
 local function copy(value) return Housing.copy(value) end

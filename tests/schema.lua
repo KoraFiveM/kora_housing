@@ -1,4 +1,4 @@
-local h = dofile('../kora_core/test/harness.lua')
+local h = dofile('tests/kora_core_test.lua')('harness.lua')
 
 Kora = { sql = { NULL = '__NULL__' } }
 dofile('server/schema.lua')

@@ -1,5 +1,5 @@
-local h = dofile('../kora_core/test/harness.lua')
-local tools = dofile('../kora_core/test/mocks.lua')
+local h = dofile('tests/kora_core_test.lua')('harness.lua')
+local tools = dofile('tests/kora_core_test.lua')('mocks.lua')
 local json = { encode = tools.stableEncode, decode = tools.simpleDecode }
 local function setup()
     local env = {}; for key, value in pairs(_G) do env[key] = value end
