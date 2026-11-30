@@ -13,7 +13,6 @@ Install the coordinated dependency changes with housing; updating housing alone 
 
 - [Implemented integration contracts](docs/INTEGRATION_MATRIX.md)
 - [Architecture and selected gameplay policies](docs/IMPLEMENTATION_PLAN.md)
-- [Original repository audit](docs/HOUSING_AUDIT.md)
 - [Historical Phase 1 delivery](docs/PHASE1.md)
 
 The local implementation and automated checks cover the full scope. FiveM multiplayer rendering, optional shell assets, actual dispatch delivery and camera performance still require the live acceptance described in the runbook before production release.
