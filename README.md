@@ -1,3 +1,6 @@
+> **Legacy: not part of the Kora 1.0 release.** This resource is kept for reference. It is not installed by the
+> Kora installer or the txAdmin recipe and is not covered by release support.
+
 # kora_housing
 
 Housing for kora_core and kora_lib: a type-aware in-game creator, unlimited ownership and co-ownership, public/private/off-market sales, rolling rentals, protected recovery, inventory upgrades, shared physical interiors, garages, furniture, security cameras, alarms and administrative archival.
