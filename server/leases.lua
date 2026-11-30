@@ -422,11 +422,26 @@ function L.view(src, id)
     local history = Kora.sql.query(sql .. ' ORDER BY `created_at` DESC LIMIT 100', params) or {}
     local result = { active = Housing.copy(L.current[id]), history = history, payments = {}, deductions = {} }
     if not manage and (not result.active or result.active.tenant ~= cid) then result.active = nil end
-    for _, lease in ipairs(history) do
+    if #history == 0 then return result end
+    local ids, marks = {}, {}
+    for i, lease in ipairs(history) do
         lease.permissions = type(lease.permissions) == 'string' and json.decode(lease.permissions) or lease.permissions
-        for _, row in ipairs(Kora.sql.query('SELECT * FROM `qbhousing_rent_periods` WHERE `lease_id`=? ORDER BY `period_start` DESC LIMIT 100', { lease.id }) or {}) do result.payments[#result.payments + 1] = row end
-        for _, row in ipairs(Kora.sql.query('SELECT * FROM `qbhousing_deposit_deductions` WHERE `lease_id`=? ORDER BY `created_at` DESC LIMIT 100', { lease.id }) or {}) do result.deductions[#result.deductions + 1] = row end
+        ids[i], marks[i] = lease.id, '?'
     end
+    local placeholders = table.concat(marks, ',')
+    local function collect(table_, order, into)
+        local byLease = {}
+        for _, row in ipairs(Kora.sql.query(('SELECT * FROM `%s` WHERE `lease_id` IN (%s) ORDER BY `%s` DESC'):format(table_, placeholders, order), ids) or {}) do
+            local rows = byLease[row.lease_id]
+            if not rows then rows = {}; byLease[row.lease_id] = rows end
+            if #rows < 100 then rows[#rows + 1] = row end
+        end
+        for _, lease in ipairs(history) do
+            for _, row in ipairs(byLease[lease.id] or {}) do into[#into + 1] = row end
+        end
+    end
+    collect('qbhousing_rent_periods', 'period_start', result.payments)
+    collect('qbhousing_deposit_deductions', 'created_at', result.deductions)
     return result
 end
 
