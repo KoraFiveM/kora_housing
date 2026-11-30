@@ -1,4 +1,4 @@
-local H = dofile('../kora_core/test/harness.lua')
+local H = dofile('tests/kora_core_test.lua')('harness.lua')
 local setup = dofile('tests/domain_fixture.lua')
 
 H.test('sale commits one balanced journal, transfers ownership and clears old access', function()

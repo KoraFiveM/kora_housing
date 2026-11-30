@@ -1,7 +1,7 @@
 -- Phase 1 behavior under plain Lua: real housing validation, permissions and
 -- persistence; only framework identities, transport and SQL are controlled.
-local h = dofile('../kora_core/test/harness.lua')
-local jsonTools = dofile('../kora_core/test/mocks.lua')
+local h = dofile('tests/kora_core_test.lua')('harness.lua')
+local jsonTools = dofile('tests/kora_core_test.lua')('mocks.lua')
 local json = { encode = jsonTools.stableEncode, decode = jsonTools.simpleDecode }
 local owner, coowner, keyholder, outsider, realtor, admin = 1, 2, 3, 4, 5, 6
 local ids = { 'OWNER', 'COOWNER', 'KEYHOLDER', 'OUTSIDER', 'REALTOR', 'ADMIN' }

@@ -1,4 +1,4 @@
-local h = dofile('../kora_core/test/harness.lua')
+local h = dofile('tests/kora_core_test.lua')('harness.lua')
 local provided, handlers = {}, {}
 local record = {id='home',owner='OWNER',state='owned',keys={KEY=true},coowners={},permissionGrants={}}
 Housing = {state={ready=true,get=function(id) return id=='home' and record end},

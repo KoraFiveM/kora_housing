@@ -1,4 +1,4 @@
-local h = dofile('../kora_core/test/harness.lua')
+local h = dofile('tests/kora_core_test.lua')('harness.lua')
 local callbacks = {}
 local players = {
     [1] = {citizenid='OWNER',name='Owner',charinfo={firstname='O',lastname='W'},job={name='unemployed',type='none'}},

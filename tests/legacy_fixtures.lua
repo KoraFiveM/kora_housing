@@ -1,4 +1,4 @@
-local h = dofile('../kora_core/test/harness.lua')
+local h = dofile('tests/kora_core_test.lua')('harness.lua')
 local setup = dofile('tests/stock_fixture.lua')
 local function fixture()
     local f=setup()
