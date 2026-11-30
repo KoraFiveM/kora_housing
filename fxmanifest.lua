@@ -6,7 +6,7 @@ lua54 'yes'
 name 'kora_housing'
 -- Keep the legacy resource name resolvable for exports['qbhousing'] callers.
 provide 'qbhousing'
-author 'qbcore2'
+author 'Jamie'
 description 'Server-authoritative QBCore housing and real-estate listings'
 version '1.0.0'
 
