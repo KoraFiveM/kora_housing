@@ -1,5 +1,5 @@
 -- Exercise housing definitions through kora_lib's real AppShell validator and routes.
-package.path = '../kora_lib/test/?.lua;' .. package.path
+package.path = dofile('tests/kora_test_path.lua')('kora_lib') .. '?.lua;' .. package.path
 local mocks = require('mocks')
 mocks.install()
 dofile('../kora_lib/config.lua')
