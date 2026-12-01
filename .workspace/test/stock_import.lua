@@ -1,5 +1,5 @@
-local h = dofile('tests/kora_core_test.lua')('harness.lua')
-local setup = dofile('tests/stock_fixture.lua')
+local h = dofile('.workspace/test/kora_core_test.lua')('harness.lua')
+local setup = dofile('.workspace/test/stock_fixture.lua')
 
 h.test('stock ownership and keys load into the native authority with lossless source backup', function()
     local f=setup()

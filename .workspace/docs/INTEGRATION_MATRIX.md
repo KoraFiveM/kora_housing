@@ -21,7 +21,7 @@ The baseline tables below record the pre-implementation audit on 15 October 2026
 | kora_lib placement | `Kora.placement.start(model,{coords?,rotation?,bounds?,raycast?,numericInput?,copy?})`; owner-scoped cancel | Extends existing editor. Existing start(model) and result remain. Preview/model/camera/control cleanup is tested. |
 | kora_dispatch createCall | Existing call API; explicit trusted kora_housing caller | Persisted alarm cooldown precedes dispatch; failures report that delivery was not confirmed. Optional phone mail never authorizes recovery. |
 
-See each changed resource's README/docs for the complete additive API surface. Housing's actual registered routes are in server/main.lua and verified against every client call site by tests/contracts.lua.
+See each changed resource's README/docs for the complete additive API surface. Housing's actual registered routes are in server/main.lua and verified against every client call site by .workspace/test/contracts.lua.
 
 ## Framework and persistence
 

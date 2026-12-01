@@ -1,5 +1,5 @@
 -- Load every manifest server module and verify all client requests have handlers.
-local m = dofile('tests/kora_core_test.lua')('mocks.lua')
+local m = dofile('.workspace/test/kora_core_test.lua')('mocks.lua')
 json = { encode = m.stableEncode, decode = m.simpleDecode }
 local callbacks, events, provided, threads = {}, {}, {}, {}
 function GetCurrentResourceName() return 'kora_housing' end

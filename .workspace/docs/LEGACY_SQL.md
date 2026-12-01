@@ -128,10 +128,10 @@ remain untested without connected FiveM clients.
 
 ## Verification
 
-From `resources/[test]/qbhousing`, run `bash tests/run.sh`. Focused suites are
-`lua tests/stock_import.lua`, `lua tests/legacy_sql.lua`,
-`lua tests/legacy_fixtures.lua`, `lua tests/fixtures_client.lua` and
-`lua tests/shell_lifecycle.lua`. `python3 tests/migrations.py` runs real emitted
+From `resources/[test]/qbhousing`, run `bash .workspace/test/run.sh`. Focused suites are
+`lua .workspace/test/stock_import.lua`, `lua .workspace/test/legacy_sql.lua`,
+`lua .workspace/test/legacy_fixtures.lua`, `lua .workspace/test/fixtures_client.lua` and
+`lua .workspace/test/shell_lifecycle.lua`. `python3 .workspace/test/migrations.py` runs real emitted
 fresh-import and upgrade SQL against its own disposable socket-only MariaDB,
 including complete rollback, replay protection and retained revocations.
 From `resources/[test]/qbsql`, run `bash test/run.sh` and `npm run build`.

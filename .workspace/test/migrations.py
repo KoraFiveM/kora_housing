@@ -46,7 +46,7 @@ def main():
     for command in required:
         if not shutil.which(command):
             raise SystemExit(f"Missing {command}; this optional test requires local MariaDB binaries.")
-    housing = Path(__file__).resolve().parents[1]
+    housing = Path(__file__).resolve().parents[2]
     ddl = schema_sql(housing)
     with tempfile.TemporaryDirectory(prefix="qbhousing-migration-") as directory:
         root = Path(directory)
@@ -107,7 +107,7 @@ def main():
 
             capture = subprocess.run(["lua", "-"], cwd=housing, text=True, capture_output=True, check=True, input="""
                 function AddEventHandler() end
-                local tools = dofile('tests/kora_core_test.lua')('mocks.lua')
+                local tools = dofile('.workspace/test/kora_core_test.lua')('mocks.lua')
                 json = { encode = tools.stableEncode, decode = tools.simpleDecode }
                 Kora = { sql = { NULL = '\\0qbsql:null\\0' } }
                 Kora.sql.transactionChecked = function(statements) print(json.encode(statements)); return {success=true} end
@@ -140,7 +140,7 @@ def main():
                 return "\n".join(transaction)
 
             stock_capture = subprocess.run(["lua", "-"], cwd=housing, text=True, capture_output=True, check=True, input="""
-                local f = dofile('tests/stock_fixture.lua')()
+                local f = dofile('.workspace/test/stock_fixture.lua')()
                 assert(f.housing.legacy.importStock())
                 print(f.json.encode(f.writes[1]))
             """)
@@ -160,7 +160,7 @@ def main():
             assert query("SELECT COUNT(*) FROM qbhousing_stock_import WHERE property_id='old_home';") == "1"
 
             fixture_capture = subprocess.run(["lua", "-"], cwd=housing, text=True, capture_output=True, check=True, input="""
-                local f = dofile('tests/stock_fixture.lua')()
+                local f = dofile('.workspace/test/stock_fixture.lua')()
                 f.locations[1].name='fixture_home';f.owners[1].house='fixture_home'
                 f.owners[1].decorations='[{"hashname":"prop_chair_01a","x":2,"y":3,"z":-26,"rotx":10,"roty":20,"rotz":30}]'
                 f.owners[1].outfit='{"x":3,"y":4,"z":-25}'
@@ -176,7 +176,7 @@ def main():
             assert query("SELECT COUNT(*) FROM qbhousing_furniture WHERE property_id='fixture_home';") == "1"
 
             upgrade_capture = subprocess.run(["lua", "-"], cwd=housing, text=True, capture_output=True, check=True, input="""
-                local f = dofile('tests/stock_fixture.lua')()
+                local f = dofile('.workspace/test/stock_fixture.lua')()
                 f.locations[1].name='upgrade_home';f.owners[1].house='upgrade_home'
                 f.owners[1].decorations='[{"hashname":"prop_chair_01a","x":2,"y":3,"z":-26,"rotx":10,"roty":20,"rotz":30}]'
                 f.owners[1].outfit='{"x":3,"y":4,"z":-25}';f.owners[1].logout='{"x":5,"y":6,"z":-25}'
@@ -234,7 +234,7 @@ def main():
             assert query("SELECT owner FROM qbhousing_properties WHERE id='legacy_home';") == "OWNER"
             # Use the actual sale service's emitted statements against real tables.
             sale_capture = subprocess.run(["lua", "-"], cwd=housing, text=True, capture_output=True, check=True, input="""
-                local f = dofile('tests/domain_fixture.lua')()
+                local f = dofile('.workspace/test/domain_fixture.lua')()
                 assert(f.housing.sales.completeSale(2, 'offer'))
                 local call = f.bankCalls[1]
                 print(f.json.encode({ key = call.key, request = call.request, row = f.db.transactions[call.key] }))
