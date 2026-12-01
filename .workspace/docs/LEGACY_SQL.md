@@ -108,7 +108,7 @@ Mapped wardrobe/logout/stash/furniture fields project from current native data.
 ## Remaining physical boundary
 
 Exact model-local bounds for every bundled shell are decoded and verified in
-[qbinterior's asset report](../../kora_interior/docs/SHELL_GEOMETRY.md). These are not
+qbinterior's asset report (not published). These are not
 verified stock world bounds: stock `CreateObject` placement differs from the
 centered native, and the available metadata does not unambiguously establish
 all resulting world Z limits. `legacy.needsWorldMapping` stays set. Configure
@@ -128,10 +128,10 @@ remain untested without connected FiveM clients.
 
 ## Verification
 
-From `resources/[test]/qbhousing`, run `bash tests/run.sh`. Focused suites are
-`lua tests/stock_import.lua`, `lua tests/legacy_sql.lua`,
-`lua tests/legacy_fixtures.lua`, `lua tests/fixtures_client.lua` and
-`lua tests/shell_lifecycle.lua`. `python3 tests/migrations.py` runs real emitted
+From `resources/[test]/qbhousing`, run `bash .workspace/test/run.sh`. Focused suites are
+`lua .workspace/test/stock_import.lua`, `lua .workspace/test/legacy_sql.lua`,
+`lua .workspace/test/legacy_fixtures.lua`, `lua .workspace/test/fixtures_client.lua` and
+`lua .workspace/test/shell_lifecycle.lua`. `python3 .workspace/test/migrations.py` runs real emitted
 fresh-import and upgrade SQL against its own disposable socket-only MariaDB,
 including complete rollback, replay protection and retained revocations.
 From `resources/[test]/qbsql`, run `bash test/run.sh` and `npm run build`.

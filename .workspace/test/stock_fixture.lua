@@ -1,5 +1,5 @@
 return function()
-    local tools = dofile('tests/kora_core_test.lua')('mocks.lua')
+    local tools = dofile('.workspace/test/kora_core_test.lua')('mocks.lua')
     local json = { encode = tools.stableEncode, decode = tools.simpleDecode }
     local function copy(v) return json.decode(json.encode(v)) end
     local f = { present = true, rows = {}, markers = {}, grants = {}, writes = {}, stashes = {}, furniture = {},

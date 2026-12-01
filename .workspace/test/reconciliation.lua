@@ -1,5 +1,5 @@
 -- Actual registry, permissions, leases and world caches after an ambiguous write.
-local helpers = dofile('tests/kora_core_test.lua')('mocks.lua')
+local helpers = dofile('.workspace/test/kora_core_test.lua')('mocks.lua')
 json = { encode = helpers.stableEncode, decode = helpers.simpleDecode }
 dofile('config.lua'); dofile('shared/schema.lua'); dofile('shared/permissions.lua')
 local checks, timers, broadcasts, refreshed = 0, {}, 0, 0

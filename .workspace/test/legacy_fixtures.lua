@@ -1,5 +1,5 @@
-local h = dofile('tests/kora_core_test.lua')('harness.lua')
-local setup = dofile('tests/stock_fixture.lua')
+local h = dofile('.workspace/test/kora_core_test.lua')('harness.lua')
+local setup = dofile('.workspace/test/stock_fixture.lua')
 local function fixture()
     local f=setup()
     f.owners[1].outfit='{"x":4,"y":5,"z":6}'

@@ -4,7 +4,7 @@ Recorded 15 October 2026. The complete local implementation is present. Results 
 
 ## Executed housing checks
 
-Run `bash tests/run.sh` inside kora_housing. The runner exercises actual housing source and actual kora_lib AppShell validation; framework natives, transport and most database/payment responses use controlled fixtures.
+Run `bash .workspace/test/run.sh` inside kora_housing. The runner exercises actual housing source and actual kora_lib AppShell validation; framework natives, transport and most database/payment responses use controlled fixtures.
 
 | Suite | Executed result | Coverage |
 | --- | --- | --- |
@@ -23,7 +23,7 @@ Run `bash tests/run.sh` inside kora_housing. The runner exercises actual housing
 
 Counts mix named test cases and assertions and must not be added into a single invented acceptance count.
 
-Run `python3 tests/migrations.py` for the separate hermetic database check. Executed against a disposable, socket-only MariaDB 10.11.14 instance, with no production connection or credentials. Passed: repeated application of the housing schema, preserved legacy source/checksum backup, real generated registry and sale statements, balanced ledger, collating-ID collision, explicit denial, foreign keys/rollback, and unique active listing, accepted offer, pending financial operation, lease, rent period and storage tier constraints.
+Run `python3 .workspace/test/migrations.py` for the separate hermetic database check. Executed against a disposable, socket-only MariaDB 10.11.14 instance, with no production connection or credentials. Passed: repeated application of the housing schema, preserved legacy source/checksum backup, real generated registry and sale statements, balanced ledger, collating-ID collision, explicit denial, foreign keys/rollback, and unique active listing, accepted offer, pending financial operation, lease, rent period and storage tier constraints.
 
 ## Executed dependency checks
 
@@ -47,7 +47,7 @@ The finance implementation was also exercised with its actual SQL against a sepa
 | server/world.lua | Shared spaces, bounded furniture placements/recovery, camera/grant/session lifecycle, configured alarm/dispatch. |
 | server/admin.lua, main.lua, fxmanifest.lua | Audited staged archival, full callback inventory and compatibility adapters, migrations and dependency readiness. |
 | client/app.lua, gameplay.lua, world.lua, main.lua | Existing AppShell screens, shared world editors, native local camera view, coherent scene/occupant lifecycle. |
-| sql/002–004 and tests/* | Additive relational records, backup/identity preservation, service failure tests and real database constraints. |
+| sql/002–004 and .workspace/test/* | Additive relational records, backup/identity preservation, service failure tests and real database constraints. |
 | Coordinated dependency changes | Durable core/banking/SQL and inventory boundaries, opt-in garage/door policies, geometry-only shells, shared placement extensions, dispatch allowlist. |
 
 Important actions and financial outcomes have persistent journals, ledgers, histories or audit rows. Requests are never authorized by a visible button. No placeholder callback, separate UI project, replacement inventory or housing bucket was introduced.

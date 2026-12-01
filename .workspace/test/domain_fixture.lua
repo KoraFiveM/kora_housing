@@ -1,5 +1,5 @@
 -- Runs real domain services; substitutes SQL/financial transport and the host.
-local tools = dofile('tests/kora_core_test.lua')('mocks.lua')
+local tools = dofile('.workspace/test/kora_core_test.lua')('mocks.lua')
 local json = { encode = tools.stableEncode, decode = tools.simpleDecode }
 local function copy(value) return json.decode(json.encode(value)) end
 local function has(text, part) return text:find(part, 1, true) ~= nil end

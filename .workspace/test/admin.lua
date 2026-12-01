@@ -1,5 +1,5 @@
-local h = dofile('tests/kora_core_test.lua')('harness.lua')
-local m = dofile('tests/kora_core_test.lua')('mocks.lua')
+local h = dofile('.workspace/test/kora_core_test.lua')('harness.lua')
+local m = dofile('.workspace/test/kora_core_test.lua')('mocks.lua')
 local function setup()
     local f, e = { writes = {}, allowed = true, timers = {}, events = {} }, {}
     for k, v in pairs(_G) do e[k] = v end

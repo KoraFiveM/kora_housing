@@ -2,7 +2,7 @@
 
 Status: the user authorized completion after Phase 1. All implementation phases are now represented in the working tree; see [operations](OPERATIONS.md) and [executed acceptance](ACCEPTANCE.md) for final contracts, checks and live limitations. The phase table below preserves the approved architecture, not a list of still-missing features. The user delegated policy choices on 15 October 2026 with permission to revisit them.
 
-Build incrementally inside kora_housing using procedural Lua, plain tables, kora_lib AppShell, kora_sql, and the installed integrations. Preserve stable property IDs and public contracts. Add only the missing authoritative integration capabilities identified in the [verified matrix](/root/qblib-test-server/resources/[test]/kora_housing/docs/INTEGRATION_MATRIX.md). No independent inventory, banking, frontend, CSS system, or routing buckets are proposed.
+Build incrementally inside kora_housing using procedural Lua, plain tables, kora_lib AppShell, kora_sql, and the installed integrations. Preserve stable property IDs and public contracts. Add only the missing authoritative integration capabilities identified in the [verified matrix](./INTEGRATION_MATRIX.md). No independent inventory, banking, frontend, CSS system, or routing buckets are proposed.
 
 ## Configurable gameplay defaults
 
@@ -52,7 +52,7 @@ Keep one function table per meaningful service; no classes, factories, generic r
 | server/admin.lua, server/audit.lua | Archive preflight/confirmation, migration diagnostics, authorized audit views, append-only administrative history. |
 | server/main.lua | Bootstrap, readiness, callback registration and compatibility wrappers. Keep domain logic in the services above. |
 | client/main.lua, client/app.lua, client/interiors.lua, client/furniture.lua, client/security.lua | Commands, AppShell definitions/actions, shared physical visuals, existing placement tool orchestration, local camera view and cleanup. |
-| sql/002_*.sql onward, tests/* | Additive migrations, conversion fixtures and meaningful behavior/failure tests. |
+| sql/002_*.sql onward, .workspace/test/* | Additive migrations, conversion fixtures and meaningful behavior/failure tests. |
 
 Do not generate all these files as empty modules. Each phase ships complete behavior through persistence, server authorization, verified integration and AppShell, with its own tests.
 

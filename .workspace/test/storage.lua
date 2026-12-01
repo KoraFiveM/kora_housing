@@ -1,5 +1,5 @@
-local H = dofile('tests/kora_core_test.lua')('harness.lua')
-local setup = dofile('tests/domain_fixture.lua')
+local H = dofile('.workspace/test/kora_core_test.lua')('harness.lua')
+local setup = dofile('.workspace/test/domain_fixture.lua')
 local function stash(f, id, status)
     f.db.stashes[id] = { id = id, property_id = 'home', status = status or 'active', coords = { x = 0, y = 0, z = 0 } }
 end

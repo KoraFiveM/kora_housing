@@ -53,7 +53,7 @@ Configuration fields are id, label, propertyType, parentId, unitLabel, interior,
 
 ## Verification and remaining acceptance
 
-Run the default isolated checks with bash tests/run.sh. They load actual housing services and kora_lib/core/qbsql code while controlling the FiveM host and transport boundaries. The optional python3 tests/migrations.py starts a separate socket-only MariaDB datadir, exercises real migration/persistence SQL, and removes that instance afterward; it does not use the installed server database or credentials.
+Run the default isolated checks with bash .workspace/test/run.sh. They load actual housing services and kora_lib/core/qbsql code while controlling the FiveM host and transport boundaries. The optional python3 .workspace/test/migrations.py starts a separate socket-only MariaDB datadir, exercises real migration/persistence SQL, and removes that instance afterward; it does not use the installed server database or credentials.
 
 Final executed results:
 

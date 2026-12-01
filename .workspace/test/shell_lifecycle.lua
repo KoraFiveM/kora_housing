@@ -1,6 +1,6 @@
 -- Actual interior geometry provider and housing entry client share one delayed
 -- model stream. A character unload must prevent every teleport side effect.
-package.path=dofile('tests/kora_test_path.lua')('kora_lib')..'?.lua;'..package.path
+package.path=dofile('.workspace/test/kora_test_path.lua')('kora_lib')..'?.lua;'..package.path
 local net=require('mocks').install()
 local resource='kora_interior'
 function GetCurrentResourceName() return resource end
