@@ -108,7 +108,7 @@ Mapped wardrobe/logout/stash/furniture fields project from current native data.
 ## Remaining physical boundary
 
 Exact model-local bounds for every bundled shell are decoded and verified in
-[qbinterior's asset report](../../kora_interior/docs/SHELL_GEOMETRY.md). These are not
+[qbinterior's asset report](https://github.com/KoraFiveM/kora_interior/blob/main/.workspace/docs/SHELL_GEOMETRY.md). These are not
 verified stock world bounds: stock `CreateObject` placement differs from the
 centered native, and the available metadata does not unambiguously establish
 all resulting world Z limits. `legacy.needsWorldMapping` stays set. Configure
