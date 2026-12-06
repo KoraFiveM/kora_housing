@@ -343,7 +343,7 @@ local function clearPlacement()
     lifecycle = lifecycle + 1
     if activePlacement then pcall(Kora.placement.cancel); activePlacement = nil end
 end
-AddEventHandler('QBCore:Client:OnPlayerUnload', clearPlacement)
+RegisterNetEvent('QBCore:Client:OnPlayerUnload', clearPlacement)
 AddEventHandler('onClientResourceStop', function(resource) if resource == GetCurrentResourceName() then clearPlacement() end end)
 
 function Gameplay.action(action, context, view)
