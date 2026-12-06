@@ -133,9 +133,9 @@ leaveBinding = Kora.keybind.add({
 })
 
 CreateThread(function() Wait(1000); hydrate() end)
-AddEventHandler('QBCore:Client:OnPlayerLoaded', hydrate)
+RegisterNetEvent('QBCore:Client:OnPlayerLoaded', hydrate)
 
-AddEventHandler('QBCore:Client:OnPlayerUnload', function()
+RegisterNetEvent('QBCore:Client:OnPlayerUnload', function()
     Properties = {}
     clearZones()
     removeShell()

@@ -267,7 +267,7 @@ function Scene.clear()
     zones, scenes = {}, {}
 end
 
-AddEventHandler('QBCore:Client:OnPlayerUnload', Scene.clear)
+RegisterNetEvent('QBCore:Client:OnPlayerUnload', Scene.clear)
 AddEventHandler('onClientResourceStop', function(resource)
     if resource == GetCurrentResourceName() or resource == 'kora_interior' or resource == 'kora_lib' then Scene.clear() end
 end)
