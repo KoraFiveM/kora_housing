@@ -53,5 +53,5 @@ function Fixtures.enter(id, definitions, decorations)
     end) end
 end
 
-AddEventHandler('QBCore:Client:OnPlayerUnload', Fixtures.clear)
+RegisterNetEvent('QBCore:Client:OnPlayerUnload', Fixtures.clear)
 AddEventHandler('onClientResourceStop', function(resource) if resource == GetCurrentResourceName() then Fixtures.clear() end end)
